@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Room Bookings</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #eef7ff;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2196f3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+    }
+
+    th {
+      background-color: #1685e8;
+      color: white;
+      padding: 12px;
+    }
+
+    td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .btn {
+      padding: 6px 10px;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .update {
+      background-color: #0d6efd;
+    }
+
+    .delete {
+      background-color: orange;
+    }
+
+    .book {
+      display: block;
+      width: fit-content;
+      margin: 30px auto;
+      background-color: #0d6efd;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Room Bookings</h1>
+
+  <table>
+    <tr>
+      <th>Customer Name</th>
+      <th>Room Number</th>
+      <th>Start Time</th>
+      <th>End Time</th>
+      <th>Total Amount</th>
+      <th>Actions</th>
+    </tr>
+
+    <% for (let i = 0; i < bookings.length; i++) { %>
+      <tr>
+        <td><%= bookings[i].customerName %></td>
+        <td><%= bookings[i].roomNumber %></td>
+        <td><%= bookings[i].startTime.toLocaleString() %></td>
+        <td><%= bookings[i].endTime.toLocaleString() %></td>
+        <td><%= bookings[i].totalAmount %> VND</td>
+        <td>
+          <a class="btn update" href="/update-room/<%= bookings[i]._id %>">Update</a>
+
+          <form action="/booking/<%= bookings[i]._id %>?_method=DELETE" method="POST" style="display:inline;">
+            <button class="btn delete" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% } %>
+  </table>
+
+  <a class="btn book" href="/book-room">Book a Room</a>
+
+</body>
+</html>

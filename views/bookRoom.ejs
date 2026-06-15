@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book a Karaoke Room</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #eef7ff;
+      padding: 30px;
+    }
+
+    .container {
+      width: 400px;
+      margin: auto;
+      background-color: white;
+      padding: 25px;
+      border-radius: 6px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2196f3;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #1685e8;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    button, a {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      text-align: center;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #0d6efd;
+    }
+
+    a {
+      background-color: orange;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Book a Karaoke Room</h1>
+
+  <div class="container">
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <form action="/book-room" method="POST">
+      <label>Customer Name</label>
+      <input type="text" name="customerName" placeholder="Enter your name" required>
+
+      <label>Room Number</label>
+      <input type="text" name="roomNumber" placeholder="Enter room number" required>
+
+      <label>Start Time</label>
+      <input type="datetime-local" name="startTime" required>
+
+      <label>End Time</label>
+      <input type="datetime-local" name="endTime" required>
+
+      <button type="submit">Book Room</button>
+    </form>
+
+    <a href="/">Go Back</a>
+  </div>
+
+</body>
+</html>

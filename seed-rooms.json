@@ -1,0 +1,37 @@
+[
+  {
+    "roomNumber": "P01",
+    "capacity": 8,
+    "status": "available",
+    "pricePerHour": 150000,
+    "features": ["Smart TV", "Micro", "Máy lạnh"]
+  },
+  {
+    "roomNumber": "P02",
+    "capacity": 15,
+    "status": "available",
+    "pricePerHour": 250000,
+    "features": ["Smart TV", "Micro", "Máy lạnh", "Mini Bar"]
+  },
+  {
+    "roomNumber": "P03",
+    "capacity": 5,
+    "status": "available",
+    "pricePerHour": 100000,
+    "features": ["TV", "Micro"]
+  },
+  {
+    "roomNumber": "P04",
+    "capacity": 30,
+    "status": "available",
+    "pricePerHour": 450000,
+    "features": ["Smart TV", "Micro", "Máy lạnh", "Mini Bar", "Sân khấu"]
+  },
+  {
+    "roomNumber": "P05",
+    "capacity": 10,
+    "status": "maintenance",
+    "pricePerHour": 200000,
+    "features": ["Smart TV", "Micro", "Máy lạnh"]
+  }
+]
