@@ -84,9 +84,7 @@
       <select name="roomNumber" required>
         <option value="">-- Select a room --</option>
         <% for (let room of rooms) { %>
-          <option value="<%= room.roomNumber %>" <%= booking.roomNumber === room.roomNumber ? 'selected' : '' %>>
-            <%= room.roomNumber %> — Capacity: <%= room.capacity %> | <%= room.pricePerHour.toLocaleString() %> VND/hr | <%= room.status %>
-          </option>
+          <option value="<%= room.roomNumber %>" <%= booking.roomNumber === room.roomNumber ? 'selected' : '' %>><%= room.roomNumber %></option>
         <% } %>
       </select>
 
