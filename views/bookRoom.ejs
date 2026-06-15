@@ -29,11 +29,13 @@
       font-weight: bold;
     }
 
-    input {
+    input, select {
       width: 100%;
       padding: 10px;
       margin-top: 5px;
       box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
     }
 
     button, a {
@@ -47,6 +49,7 @@
       color: white;
       text-decoration: none;
       box-sizing: border-box;
+      cursor: pointer;
     }
 
     button {
@@ -78,7 +81,14 @@
       <input type="text" name="customerName" placeholder="Enter your name" required>
 
       <label>Room Number</label>
-      <input type="text" name="roomNumber" placeholder="Enter room number" required>
+      <select name="roomNumber" required>
+        <option value="">-- Select a room --</option>
+        <% for (let room of rooms) { %>
+          <option value="<%= room.roomNumber %>">
+            <%= room.roomNumber %> — Capacity: <%= room.capacity %> | <%= room.pricePerHour.toLocaleString() %> VND/hr | <%= room.status %>
+          </option>
+        <% } %>
+      </select>
 
       <label>Start Time</label>
       <input type="datetime-local" name="startTime" required>
@@ -93,4 +103,4 @@
   </div>
 
 </body>
-</html>
+</html>

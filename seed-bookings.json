@@ -1,0 +1,16 @@
+[
+  {
+    "customerName": "Nguyễn Văn An",
+    "roomNumber": "P01",
+    "startTime": { "$date": "2026-06-15T09:00:00.000Z" },
+    "endTime":   { "$date": "2026-06-15T11:00:00.000Z" },
+    "totalAmount": 300000
+  },
+  {
+    "customerName": "Trần Thị Bình",
+    "roomNumber": "P02",
+    "startTime": { "$date": "2026-06-15T13:00:00.000Z" },
+    "endTime":   { "$date": "2026-06-15T15:30:00.000Z" },
+    "totalAmount": 625000
+  }
+]
